@@ -19,20 +19,19 @@ public class YaraScannerService {
 
     public List<String> scanFile(File targetFile) {
         List<String> matches = new ArrayList<>();
-        
+
         try {
             ProcessBuilder pb = new ProcessBuilder(
-                yaraExecutable,
-                rulesPath,
-                targetFile.getAbsolutePath()
-            );
+                    yaraExecutable,
+                    rulesPath,
+                    targetFile.getAbsolutePath());
 
             pb.redirectErrorStream(true);
             Process process = pb.start();
 
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(process.getInputStream()))) {
-                
+
                 String line;
                 while ((line = reader.readLine()) != null) {
                     if (!line.trim().isEmpty()) {

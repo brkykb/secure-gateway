@@ -12,15 +12,22 @@ import java.util.List;
 public class PdfSecurityService {
 
     private final YaraScannerService yaraScannerService;
+    private final FileValidationService validationService;
 
-    public PdfSecurityService(YaraScannerService yaraScannerService) {
+    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService) {
         this.yaraScannerService = yaraScannerService;
+        this.validationService = validationService;
     }
+
 
     /**
      * PDF dosyasını hem Tika (Format) hem de YARA (Zararlı Yazılım) ile tarar.
      */
     public String scanAndValidate(MultipartFile file) {
+        String validationResult = validationService.validateFile(file);
+        if(!validationResult.equals("Ok")){
+            return validationResult;
+        }
         Path tempFile = null;
         try {
             // 1. Geçiçi bir dosya oluşturuyoruz (YARA fiziksel dosyaya ihtiyaç duyar)
