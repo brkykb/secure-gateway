@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapu Kadastro - Güvenli Belge Ağ Geçidi</title>
+    <!-- Google Fonts: Modern sans-serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-building-columns logo-icon"></i>
+                <div>
+                    <h2>TKGM Secure</h2>
+                    <p>Gateway Portal</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active"><i class="fa-solid fa-cloud-arrow-up"></i> Belge Yükle</a>
+                <a href="#" class="nav-link"><i class="fa-solid fa-folder-open"></i> Dosyalarım</a>
+                <a href="#" class="nav-link"><i class="fa-solid fa-shield-halved"></i> Güvenlik Logları</a>
+                <a href="#" class="nav-link"><i class="fa-regular fa-id-card"></i> Profil</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="page-title">
+                    <h1>Belge Gönderim Portalı</h1>
+                    <p>Güvenli döküman tarama ve dezenfeksiyon sistemi (Tika & YARA motorları aktiftir)</p>
+                </div>
+                <div class="user-profile">
+                    <span class="user-name">Hoşgeldiniz, Yetkili</span>
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                </div>
+            </header>
+
+            <!-- Upload Area (Glassmorphism) -->
+            <section class="upload-section">
+                <div class="upload-card" id="drop-zone">
+                    <form id="upload-form">
+                        <input type="file" id="file-input" hidden>
+                        <div class="upload-icon-container">
+                            <i class="fa-solid fa-fingerprint upload-icon"></i>
+                            <div class="radar-sweep"></div>
+                        </div>
+                        <h3>Dosyalarınızı Sürükleyin ve Bırakın</h3>
+                        <p class="subtitle">Veya dosya seçmek için tıklayın</p>
+                        <p class="allowed-formats">Desteklenenler: PDF, XML, SVG, PNG/JPG (Maks. 50 MB)</p>
+                        <button type="button" class="btn-gold" id="browse-btn">DOSYA SEÇ</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Status Tracking Area (Hidden by default) -->
+            <section class="scan-status-section hidden" id="status-section">
+                <div class="status-card">
+                    <div class="status-header">
+                        <h3><i class="fa-solid fa-shield-virus"></i> Belge Tarama Süreci</h3>
+                        <span id="overall-status-text" class="status-badge pending">Taranıyor...</span>
+                    </div>
+
+                    <div class="file-info">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span id="file-name-display">TapuSenedi_Ornek.pdf</span>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="pipeline-step" id="step-tika">
+                            <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <div class="step-text">
+                                <h4>Format Doğrulama (Tika)</h4>
+                                <p id="tika-desc">Bekleniyor...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="pipeline-step" id="step-yara">
+                            <div class="step-icon"><i class="fa-solid fa-bug"></i></div>
+                            <div class="step-text">
+                                <h4>Statik Analiz (YARA)</h4>
+                                <p id="yara-desc">Bekleniyor...</p>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-step" id="step-sanitizer">
+                            <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div class="step-text">
+                                <h4>Dezenfeksiyon (PDFBox vs)</h4>
+                                <p id="sanitizer-desc">Bekleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="final-result" class="final-result hidden">
+                        <!-- Result injected by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

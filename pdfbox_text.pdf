@@ -1,0 +1,5 @@
+%PDF-1.4
+1 0 obj
+Burası tamamen anlamsız çöp bir veridir. PDFBox bunu okumaya çalıştığında 
+bu objenin düzgün kapatılmadığını fark edip dosyayı imha edecektir.
+Ayrıca icinde zararli yara kelimeleri yok.

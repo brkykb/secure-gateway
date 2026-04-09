@@ -1,7 +1,10 @@
-package com.example.secure_gateway.service;
+package com.example.secure_gateway.service.pdf;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.example.secure_gateway.service.FileValidationService;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -13,10 +16,12 @@ public class PdfSecurityService {
 
     private final YaraScannerService yaraScannerService;
     private final FileValidationService validationService;
+    private final PdfSanitizerService sanitizerService;
 
-    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService) {
+    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService, PdfSanitizerService pdfSanitizerService) {
         this.yaraScannerService = yaraScannerService;
         this.validationService = validationService;
+        this.sanitizerService = pdfSanitizerService;
     }
 
 
@@ -37,15 +42,20 @@ public class PdfSecurityService {
             // 2. YARA ile tarama yapıyoruz
             List<String> matches = yaraScannerService.scanFile(tempFile.toFile());
 
-            // 3. Geçici dosyayı siliyoruz (Güvenlik ve temizlik için)
-            Files.deleteIfExists(tempFile);
+            
 
             // 4. Sonuçları değerlendiriyoruz
             if (!matches.isEmpty()) {
-                return "TEHLİKE! Dosyada şu zararlı paternler bulundu: " + String.join(", ", matches);
+                return "TEHLIKE! Dosyada şu zararlı paternler bulundu: " + String.join(", ", matches);
             }
 
-            return "Dosya Temiz Görünüyor (YARA taraması başarılı).";
+            try {
+                byte [] safePdfBytes = sanitizerService.sanitizePdf(tempFile.toFile());
+            } catch (Exception e) {
+                return "Dezenfeksiyon sırasında hata oluştu: " + e.getMessage();
+            }
+
+            return "Dosya Temiz Görünüyor.";
 
         } catch (IOException e) {
             return "Hata oluştu: " + e.getMessage();

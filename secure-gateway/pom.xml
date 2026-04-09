@@ -68,6 +68,13 @@
 			<artifactId>h2</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+
+		<dependency>
+    		<groupId>org.apache.pdfbox</groupId>
+    		<artifactId>pdfbox</artifactId>
+    		<version>3.0.1</version> <!-- veya en stabil güncel sürüm -->
+		</dependency>
+
 	</dependencies>
 
 	<build>

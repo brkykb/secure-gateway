@@ -1,4 +1,4 @@
-package com.example.secure_gateway.service;
+package com.example.secure_gateway.service.pdf;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

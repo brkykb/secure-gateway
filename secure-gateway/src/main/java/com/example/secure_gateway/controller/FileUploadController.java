@@ -1,6 +1,7 @@
 package com.example.secure_gateway.controller;
 import com.example.secure_gateway.service.FileValidationService;
-import com.example.secure_gateway.service.PdfSecurityService;
+import com.example.secure_gateway.service.pdf.PdfSecurityService;
+
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
