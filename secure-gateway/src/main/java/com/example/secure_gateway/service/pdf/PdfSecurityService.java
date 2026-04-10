@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.secure_gateway.service.FileValidationService;
+import com.example.secure_gateway.service.NotificationService;
 
 import java.io.File;
 import java.io.IOException;
@@ -17,11 +18,13 @@ public class PdfSecurityService {
     private final YaraScannerService yaraScannerService;
     private final FileValidationService validationService;
     private final PdfSanitizerService sanitizerService;
+    private final NotificationService notificationService;
 
-    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService, PdfSanitizerService pdfSanitizerService) {
+    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService, PdfSanitizerService pdfSanitizerService, NotificationService notificationService) {
         this.yaraScannerService = yaraScannerService;
         this.validationService = validationService;
         this.sanitizerService = pdfSanitizerService;
+        this.notificationService = notificationService;
     }
 
 
@@ -54,7 +57,7 @@ public class PdfSecurityService {
             } catch (Exception e) {
                 return "Dezenfeksiyon sırasında hata oluştu: " + e.getMessage();
             }
-
+            notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: " + matches.isEmpty());
             return "Dosya Temiz Görünüyor.";
 
         } catch (IOException e) {
