@@ -7,6 +7,7 @@ import java.util.Set;
 @Entity
 @Getter
 @Setter
+@Table(name = "app_users")
 public class User {
 
     @Id

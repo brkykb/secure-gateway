@@ -30,7 +30,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Test kolaylığı için kapattık
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // Giriş-Kayıt serbest
+                        .requestMatchers("/api/auth/register").permitAll() // Giriş-Kayıt serbest
                         .requestMatchers("/h2-console/**").permitAll() // Veritabanı konsolu serbest
                         .anyRequest().authenticated() // Geri kalan her yer kilitli!
                 )
