@@ -3,6 +3,26 @@ const fileInput = document.getElementById('file-input');
 const browseBtn = document.getElementById('browse-btn');
 const statusSection = document.getElementById('status-section');
 const fileNameDisplay = document.getElementById('file-name-display');
+const logoutBtn = document.getElementById('logout-btn');
+const displayUsername = document.getElementById('display-username');
+const displayRole = document.getElementById('display-role');
+
+// Auth Check & Profile Setup
+document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user) {
+        displayUsername.textContent = user.username;
+        displayRole.textContent = user.roles.includes('ROLE_ADMIN') ? 'Sistem Yöneticisi' : 'Vatandaş';
+    }
+});
+
+// Logout Logic
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = 'login.html';
+    });
+}
 
 // Elements for pipeline
 const stepTika = document.getElementById('step-tika');
@@ -69,11 +89,23 @@ function uploadToBackend(file) {
     // 1. Arayüzde Tika dönüyor (Backend isteği başladı)
     updateStepStatus(stepTika, 'scanning', tikaDesc, 'Dosya sunucuya iletiliyor...', '<i class="fa-solid fa-spinner fa-spin"></i>');
 
+    const authHeader = localStorage.getItem('authHeader');
+
     fetch('/api/files/upload', {
         method: 'POST',
+        headers: {
+            'Authorization': authHeader
+        },
         body: formData
     })
     .then(async response => {
+        // Oturum süresi dolmuş veya yetkisizse
+        if (response.status === 401) {
+            localStorage.clear();
+            window.location.href = 'login.html';
+            return;
+        }
+
         const resultText = await response.text();
         const resultNormalized = resultText.toUpperCase();
         console.log("Sunucu Cevabı:", resultText);

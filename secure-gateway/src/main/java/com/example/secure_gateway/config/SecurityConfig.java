@@ -28,15 +28,22 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Test kolaylığı için kapattık
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register").permitAll() // Giriş-Kayıt serbest
-                        .requestMatchers("/h2-console/**").permitAll() // Veritabanı konsolu serbest
-                        .anyRequest().authenticated() // Geri kalan her yer kilitli!
+                        // Statik kaynaklar ve Auth sayfalarına herkes erişebilir
+                        .requestMatchers("/", "/index.html", "/style.css", "/script.js").permitAll()
+                        .requestMatchers("/login.html", "/register.html", "/auth.css", "/auth.js").permitAll()
+                        .requestMatchers("/api/auth/register", "/api/auth/me").permitAll()
+                        .requestMatchers("/h2-console/**").permitAll()
+
+                        // Kritik admin işlemleri (Örnek: Logları temizleme)
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                        // Geri kalan her yer için en azından USER rolü şart
+                        .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions(frame -> frame.disable()))
-                .httpBasic(basic -> {
-                }); // Şimdilik basit giriş yöntemi
+                .httpBasic(basic -> {});
 
         return http.build();
     }

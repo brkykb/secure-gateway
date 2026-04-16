@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tapu Kadastro - Güvenli Belge Ağ Geçidi</title>
+    <!-- Giriş kontrolü: Eğer authHeader yoksa doğrudan giriş sayfasına at -->
+    <script>
+        if (!localStorage.getItem('authHeader')) {
+            window.location.href = 'login.html';
+        }
+    </script>
     <!-- Google Fonts: Modern sans-serif -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -36,8 +42,13 @@
                     <p>Güvenli döküman tarama ve dezenfeksiyon sistemi (Tika & YARA motorları aktiftir)</p>
                 </div>
                 <div class="user-profile">
-                    <span class="user-name">Hoşgeldiniz, Yetkili</span>
-                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="user-info">
+                        <span class="user-name" id="display-username">Yükleniyor...</span>
+                        <span class="user-role" id="display-role">Kullanıcı</span>
+                    </div>
+                    <div class="avatar" id="logout-btn" title="Çıkış Yap">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </div>
                 </div>
             </header>
 

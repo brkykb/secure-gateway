@@ -26,8 +26,4 @@ public class AuthController {
 
     
 
-    @GetMapping("/me")
-    public String me(){
-        return "Sisteme giriş yapmış durumdasın, hoş geldin!";
-    }
 }
