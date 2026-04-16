@@ -4,6 +4,8 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.junit.jupiter.api.Test;
 
+import com.example.secure_gateway.service.core.pdf.PdfSanitizerService;
+
 import java.io.File;
 import java.io.FileOutputStream;
 

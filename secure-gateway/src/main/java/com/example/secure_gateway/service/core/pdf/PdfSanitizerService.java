@@ -1,4 +1,4 @@
-package com.example.secure_gateway.service.pdf;
+package com.example.secure_gateway.service.core.pdf;
 
 import org.apache.pdfbox.Loader;
 

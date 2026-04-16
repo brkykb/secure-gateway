@@ -1,10 +1,11 @@
-package com.example.secure_gateway.service.pdf;
+package com.example.secure_gateway.service.core.pdf;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.secure_gateway.service.FileValidationService;
-import com.example.secure_gateway.service.NotificationService;
+import com.example.secure_gateway.service.core.FileValidationService;
+import com.example.secure_gateway.service.core.YaraScannerService;
+import com.example.secure_gateway.service.notification.NotificationService;
 
 import java.io.File;
 import java.io.IOException;

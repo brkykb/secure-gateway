@@ -1,14 +1,16 @@
-package com.example.secure_gateway.service;
+package com.example.secure_gateway.service.core;
 
 import org.apache.tika.Tika;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
+import java.util.List;
 
 @Service
 public class FileValidationService {
 
     private final Tika tika = new Tika();
+    List<String> allowedTypes = List.of("application/pdf","image/png","image/jpeg");
 
     public String validateFile(MultipartFile file) {
         try {
@@ -16,8 +18,8 @@ public class FileValidationService {
 
             String detectedType = tika.detect(file.getInputStream());
 
-            if(!detectedType.equals("application/pdf")){
-                return "Hata bu bir pdf değil gerçek türü: " + detectedType;
+            if(!allowedTypes.contains(detectedType)){
+                return "Desteklenmeyen dosya türü: " + detectedType;
 
             }
 
