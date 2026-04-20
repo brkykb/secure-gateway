@@ -26,4 +26,8 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Set<Role> roles;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "settings_id")
+    private UserSettings settings;
+
 }

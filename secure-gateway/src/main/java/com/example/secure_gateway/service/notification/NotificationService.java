@@ -3,6 +3,9 @@ package com.example.secure_gateway.service.notification;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.client.RestTemplate;
+
+import jakarta.validation.constraints.Email;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,11 +17,12 @@ public class NotificationService {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public void sendNotifications(String fileName, String status) {
+    public void sendNotifications(String fileName, String status, String email) {
         Map<String, Object> payload = new HashMap<>();
         payload.put("dosyaAdı", fileName);
         payload.put("durum", status);
         payload.put("zaman", java.time.LocalDateTime.now().toString());
+        payload.put("email", email);
 
         try {
             restTemplate.postForEntity(n8nurl,payload, String.class);

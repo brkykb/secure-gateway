@@ -21,19 +21,20 @@ public class DataInitializer {
                 User admin = new User();
                 admin.setUsername("admin");
                 admin.setPassword(passwordEncoder.encode("admin123"));
-                admin.setEmail("admin@secure.com");
+                admin.setEmail("berkaykarabulut@turksat.com.tr");
                 admin.setRoles(Set.of(Role.ADMIN, Role.USER));
 
                 User user = new User();
                 user.setUsername("user");
                 user.setPassword(passwordEncoder.encode("user123"));
-                user.setEmail("user@secure.com");
+                user.setEmail("berkaykarabulut2003@gmail.com");
                 user.setRoles(Set.of(Role.USER));
 
                 userRepository.save(admin);
                 userRepository.save(user);
 
-                System.out.println("Sistem ilk kurulumu tamamlandı: 'admin/admin123' ve 'user/user123' hesapları hazır.");
+                System.out
+                        .println("Sistem ilk kurulumu tamamlandı: 'admin/admin123' ve 'user/user123' hesapları hazır.");
             }
         };
     }

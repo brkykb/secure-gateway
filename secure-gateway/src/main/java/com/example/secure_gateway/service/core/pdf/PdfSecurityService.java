@@ -6,6 +6,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.secure_gateway.service.core.FileValidationService;
 import com.example.secure_gateway.service.core.YaraScannerService;
 import com.example.secure_gateway.service.notification.NotificationService;
+import com.example.secure_gateway.model.User;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,18 +22,19 @@ public class PdfSecurityService {
     private final PdfSanitizerService sanitizerService;
     private final NotificationService notificationService;
 
-    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService, PdfSanitizerService pdfSanitizerService, NotificationService notificationService) {
+    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService, PdfSanitizerService pdfSanitizerService, NotificationService notificationService ){
         this.yaraScannerService = yaraScannerService;
         this.validationService = validationService;
         this.sanitizerService = pdfSanitizerService;
         this.notificationService = notificationService;
+        
     }
 
 
     /**
      * PDF dosyasını hem Tika (Format) hem de YARA (Zararlı Yazılım) ile tarar.
      */
-    public String scanAndValidate(MultipartFile file) {
+    public String scanAndValidate(MultipartFile file, String getEmail) {
         String validationResult = validationService.validateFile(file);
         if(!validationResult.equals("Ok")){
             return validationResult;
@@ -58,7 +60,7 @@ public class PdfSecurityService {
             } catch (Exception e) {
                 return "Dezenfeksiyon sırasında hata oluştu: " + e.getMessage();
             }
-            notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: " + matches.isEmpty());
+            notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: " + matches.isEmpty(),getEmail);
             return "Dosya Temiz Görünüyor.";
 
         } catch (IOException e) {
