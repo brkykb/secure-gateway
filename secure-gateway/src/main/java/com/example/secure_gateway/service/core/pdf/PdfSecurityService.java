@@ -22,21 +22,21 @@ public class PdfSecurityService {
     private final PdfSanitizerService sanitizerService;
     private final NotificationService notificationService;
 
-    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService, PdfSanitizerService pdfSanitizerService, NotificationService notificationService ){
+    public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService,
+            PdfSanitizerService pdfSanitizerService, NotificationService notificationService) {
         this.yaraScannerService = yaraScannerService;
         this.validationService = validationService;
         this.sanitizerService = pdfSanitizerService;
         this.notificationService = notificationService;
-        
-    }
 
+    }
 
     /**
      * PDF dosyasını hem Tika (Format) hem de YARA (Zararlı Yazılım) ile tarar.
      */
     public String scanAndValidate(MultipartFile file, String getEmail) {
         String validationResult = validationService.validateFile(file);
-        if(!validationResult.equals("Ok")){
+        if (!validationResult.equals("Ok")) {
             return validationResult;
         }
         Path tempFile = null;
@@ -46,9 +46,7 @@ public class PdfSecurityService {
             file.transferTo(tempFile.toFile());
 
             // 2. YARA ile tarama yapıyoruz
-            List<String> matches = yaraScannerService.scanFile(tempFile.toFile());
-
-            
+            List<String> matches = yaraScannerService.scanPdf(tempFile.toFile());
 
             // 4. Sonuçları değerlendiriyoruz
             if (!matches.isEmpty()) {
@@ -56,11 +54,12 @@ public class PdfSecurityService {
             }
 
             try {
-                byte [] safePdfBytes = sanitizerService.sanitizePdf(tempFile.toFile());
+                byte[] safePdfBytes = sanitizerService.sanitizePdf(tempFile.toFile());
             } catch (Exception e) {
                 return "Dezenfeksiyon sırasında hata oluştu: " + e.getMessage();
             }
-            notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: " + matches.isEmpty(),getEmail);
+            notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: " + matches.isEmpty(),
+                    getEmail);
             return "Dosya Temiz Görünüyor.";
 
         } catch (IOException e) {
@@ -68,7 +67,10 @@ public class PdfSecurityService {
         } finally {
             // Her ihtimale karşı temizlik
             if (tempFile != null) {
-                try { Files.deleteIfExists(tempFile); } catch (IOException ignored) {}
+                try {
+                    Files.deleteIfExists(tempFile);
+                } catch (IOException ignored) {
+                }
             }
         }
     }

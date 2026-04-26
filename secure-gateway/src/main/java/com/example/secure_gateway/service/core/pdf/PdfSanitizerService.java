@@ -10,13 +10,12 @@ import java.io.File;
 @Service
 public class PdfSanitizerService {
 
-    public byte[] sanitizePdf(File targetFile) throws Exception{
-        try(PDDocument document = Loader.loadPDF(targetFile)){
+    public byte[] sanitizePdf(File targetFile) throws Exception {
+        try (PDDocument document = Loader.loadPDF(targetFile)) {
 
             document.getDocumentCatalog().setOpenAction(null);
 
             document.getDocumentCatalog().setAcroForm(null);
-
 
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             document.save(out);
@@ -25,5 +24,4 @@ public class PdfSanitizerService {
         }
     }
 
-    
 }

@@ -18,12 +18,12 @@ public class FileUploadController {
     private final ImageSecurityService imageSecurityService;
     private final UserRepository userRepository;
 
-
-    public FileUploadController(PdfSecurityService pdfSecurityService, ImageSecurityService imageSecurityService, UserRepository userRepository) {
+    public FileUploadController(PdfSecurityService pdfSecurityService, ImageSecurityService imageSecurityService,
+            UserRepository userRepository) {
         this.pdfSecurityService = pdfSecurityService;
         this.imageSecurityService = imageSecurityService;
         this.userRepository = userRepository;
-        
+
     }
 
     @PostMapping("/upload")

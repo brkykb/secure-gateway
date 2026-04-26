@@ -14,10 +14,21 @@ public class YaraScannerService {
     @Value("${yara.executable}")
     private String yaraExecutable;
 
-    @Value("${yara.rules-path}")
-    private String rulesPath;
+    @Value("${yara.rules.pdf}")
+    private String rulesPathPdf;
 
-    public List<String> scanFile(File targetFile) {
+    @Value("${yara.rules.image}")
+    private String rulesPathImage;
+
+    public List<String> scanPdf(File file){
+        return scanFile(file, rulesPathPdf);
+    }
+
+    public List<String> scanImage(File file){
+        return scanFile(file, rulesPathImage);
+    }
+
+    public List<String> scanFile(File targetFile, String rulesPath) {
         List<String> matches = new ArrayList<>();
 
         try {

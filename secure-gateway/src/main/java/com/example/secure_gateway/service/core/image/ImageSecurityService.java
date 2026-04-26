@@ -53,7 +53,7 @@ public class ImageSecurityService {
             file.transferTo(tempFile.toFile());
 
             // 3. YARA ile zararlı imza araması
-            List<String> matches = yaraScannerService.scanFile(tempFile.toFile());
+            List<String> matches = yaraScannerService.scanImage(tempFile.toFile());
             if (!matches.isEmpty()) {
                 return "TEHLİKE! Görselde zararlı paternler bulundu: " + String.join(", ", matches);
             }
