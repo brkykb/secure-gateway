@@ -36,11 +36,19 @@ services:
       # Docker içindeki postgres-db kutusuna bağlanmasını söyler
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/secure_gateway_db
       # Docker içindeki n8n-server kutusuna bağlanmasını söyler
-      - N8N_WEBHOOK_URL=http://n8n-server:5678/webhook/7f36a80b-aad7-4bdc-a575-03f968528b0b
+      - N8N_WEBHOOK_URL=http://n8n-server:5678/webhook/00827d13-a3fa-4424-9f34-d7546f702f97
+      # YARA Ayarları
+      - YARA_EXECUTABLE=/usr/bin/yara
+      - YARA_RULES_PDF=/yara-rules/pdf-analysis.yar
+      - YARA_RULES_IMAGE=/yara-rules/image-analysis.yar
     depends_on:
       - postgres-db # Veritabanı hazır olmadan uygulama ayağa kalkmaz
 
+    volumes:
+      - ./storage:/app/storage
+
 # Verilerin kalıcı olması için ayrılmış sanal disk alanları
 volumes:
+
   postgres_data:
   n8n_data:

@@ -142,7 +142,7 @@ function uploadToBackend(file) {
             
             finalResult.className = 'final-result danger';
             finalResult.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> ' + resultText;
-        } else if (resultText.trim() === "Ok" || resultNormalized.includes("TEMIZ") || resultNormalized.includes("GÜVENLİ")) {
+        } else if (resultText.trim() === "Ok" || resultNormalized.includes("TEMIZ") || resultNormalized.includes("TEMİZ") || resultNormalized.includes("GÜVENLİ")) {
             // Yara Temiz + PDFBox Temizledi
             updateStepStatus(stepYara, 'success', yaraDesc, 'Riskli patern bulunamadı', '<i class="fa-solid fa-check"></i>');
             updateStepStatus(stepSanitizer, 'success', sanitizerDesc, 'Aktif nesneler (varsa) temizlendi.', '<i class="fa-solid fa-check"></i>');
