@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKGM Admin - Güvenlik Denetim Paneli</title>
+    <script>
+        if (!localStorage.getItem('authHeader')) {
+            window.location.href = '../login.html';
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css"> <!-- Üst klasördeki genel stil -->
+    <link rel="stylesheet" href="admin.css">      <!-- Bu klasördeki özel stil -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-building-columns logo-icon"></i>
+                <div>
+                    <h2>TKGM Secure</h2>
+                    <p>Admin Portal</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fa-solid fa-cloud-arrow-up"></i> Belge Yükle</a>
+                <a href="#" class="nav-link"><i class="fa-solid fa-folder-open"></i> Dosyalarım</a>
+                <a href="index.html" class="nav-link active"><i class="fa-solid fa-shield-halved"></i> Güvenlik Logları</a>
+                <a href="#" class="nav-link"><i class="fa-regular fa-id-card"></i> Profil</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="page-title">
+                    <h1>Güvenlik Denetim Kayıtları</h1>
+                    <p>Sisteme yüklenen tüm belgelerin analiz ve karantina geçmişi</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" onclick="window.location.href='../index.html'" style="cursor:pointer" title="Geri Dön">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </div>
+                </div>
+            </header>
+
+            <section class="admin-section">
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Dosya Adı</th>
+                                <th>Yükleyen</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="file-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

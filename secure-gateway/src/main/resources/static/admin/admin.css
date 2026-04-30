@@ -1,0 +1,39 @@
+/* Admin Paneline Özel Ek Stiller */
+.admin-table-container {
+    background: var(--card-bg-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.95rem;
+}
+tr:hover {
+    background: rgba(255,255,255,0.02);
+}
+.status-pill {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.status-clean { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+.status-quarantined { background: rgba(239, 68, 68, 0.2); color: var(--danger); }

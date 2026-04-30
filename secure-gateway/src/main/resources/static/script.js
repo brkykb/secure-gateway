@@ -10,9 +10,17 @@ const displayRole = document.getElementById('display-role');
 // Auth Check & Profile Setup
 document.addEventListener('DOMContentLoaded', () => {
     const user = JSON.parse(localStorage.getItem('user'));
+    const adminLink = document.getElementById('admin-link');
+
     if (user) {
         displayUsername.textContent = user.username;
-        displayRole.textContent = user.roles.includes('ROLE_ADMIN') ? 'Sistem Yöneticisi' : 'Vatandaş';
+        const isAdmin = user.roles.includes('ROLE_ADMIN');
+        displayRole.textContent = isAdmin ? 'Sistem Yöneticisi' : 'Vatandaş';
+
+        // Admin değilse menüden gizle
+        if (!isAdmin && adminLink) {
+            adminLink.style.display = 'none';
+        }
     }
 });
 

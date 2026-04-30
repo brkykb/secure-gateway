@@ -19,8 +19,7 @@ public class FileValidationService {
             String detectedType = tika.detect(file.getInputStream());
 
             if(!allowedTypes.contains(detectedType)){
-                return "Desteklenmeyen dosya türü: " + detectedType;
-
+                return "Hata: Desteklenmeyen dosya türü: " + detectedType;
             }
 
             return "Ok";
