@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>TKGM - Profilim</title>
+    <script>
+        if (!localStorage.getItem('authHeader')) window.location.href = '../login.html';
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-building-columns logo-icon"></i>
+                <div><h2>TKGM Secure</h2><p>User Portal</p></div>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fa-solid fa-cloud-arrow-up"></i> Belge Yükle</a>
+                <a href="#" class="nav-link"><i class="fa-solid fa-folder-open"></i> Dosyalarım</a>
+                <a href="../admin/index.html" class="nav-link" id="admin-link"><i class="fa-solid fa-shield-halved"></i> Güvenlik Logları</a>
+                <a href="index.html" class="nav-link active"><i class="fa-regular fa-id-card"></i> Profil</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="page-title">
+                    <h1>Hesap Bilgileri</h1>
+                    <p>Profil detaylarını görüntüle ve ayarlarını yönet</p>
+                </div>
+            </header>
+
+            <section class="profile-grid">
+                <!-- Sol Kart: Kullanıcı Özeti -->
+                <div class="profile-card">
+                    <div class="user-avatar-large">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="profile-header-info">
+                        <h2 id="profile-username">Yükleniyor...</h2>
+                        <span class="role-badge" id="profile-role">...</span>
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-total-files">0</span>
+                            <span class="stat-label">Yüklenen Belge</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-safe-files">0</span>
+                            <span class="stat-label">Güvenli Dosya</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Kart: Detaylı Bilgiler -->
+                <div class="info-card">
+                    <h3>Kullanıcı Detayları</h3>
+                    <br>
+                    <div class="info-group">
+                        <span class="info-label">E-Posta Adresi</span>
+                        <div class="info-value" id="profile-email">...</div>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Kayıt Tarihi</span>
+                        <div class="info-value">15 Ocak 2024</div> <!-- Placeholder -->
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Hesap Durumu</span>
+                        <div class="info-value" style="color:var(--success)">Aktif / Doğrulanmış</div>
+                    </div>
+                    <br>
+                    <button class="btn-gold" style="width: 100%">ŞİFRE DEĞİŞTİR</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Mantık kodlarını yazacağın boş dosya -->
+    <script src="profile.js"></script>
+</body>
+</html>

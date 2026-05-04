@@ -13,9 +13,15 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/auth")
 public class UserController {
 
-    /**
-     * Frontend'in giriş yapmış kullanıcı bilgilerini ve rollerini alması için kullanılır.
-     */
+    private final com.example.secure_gateway.repository.UserRepository userRepository;
+    private final com.example.secure_gateway.repository.FileRecordRepository fileRecordRepository;
+
+    public UserController(com.example.secure_gateway.repository.UserRepository userRepository,
+                          com.example.secure_gateway.repository.FileRecordRepository fileRecordRepository) {
+        this.userRepository = userRepository;
+        this.fileRecordRepository = fileRecordRepository;
+    }
+
     @GetMapping("/me")
     public Map<String, Object> getCurrentUser(Authentication authentication) {
         if (authentication == null) {
@@ -28,6 +34,27 @@ public class UserController {
                     .map(GrantedAuthority::getAuthority)
                     .collect(Collectors.toList()),
             "authenticated", true
+        );
+    }
+
+    @GetMapping("/profile")
+    public Map<String, Object> getProfileDetails(Authentication authentication) {
+        if (authentication == null) return Map.of("authenticated", false);
+
+        String username = authentication.getName();
+        var user = userRepository.findByUsername(username).orElseThrow();
+        String email = user.getEmail();
+
+        // İstatistikleri Repository'den çekiyoruz
+        long totalFiles = fileRecordRepository.countByUploaderEmail(email);
+        long safeFiles = fileRecordRepository.countByUploaderEmailAndStatus(email, "CLEAN");
+
+        return Map.of(
+            "username", username,
+            "email", email,
+            "roles", authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(Collectors.toList()),
+            "totalFiles", totalFiles,
+            "safeFiles", safeFiles
         );
     }
 }
