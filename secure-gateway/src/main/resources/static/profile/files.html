@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>TKGM - Dosyalarım</title>
+    <script>
+        if (!localStorage.getItem('authHeader')) window.location.href = '../login.html';
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-building-columns logo-icon"></i>
+                <div><h2>TKGM Secure</h2><p>User Portal</p></div>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fa-solid fa-cloud-arrow-up"></i> Belge Yükle</a>
+                <a href="files.html" class="nav-link active"><i class="fa-solid fa-folder-open"></i> Dosyalarım</a>
+                <a href="../admin/index.html" class="nav-link" id="admin-link"><i class="fa-solid fa-shield-halved"></i> Güvenlik Logları</a>
+                <a href="index.html" class="nav-link"><i class="fa-regular fa-id-card"></i> Profil</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="page-title">
+                    <h1>Dosyalarım</h1>
+                    <p>Yüklediğiniz tüm belgeler ve güvenlik durumları</p>
+                </div>
+            </header>
+
+            <section class="files-section">
+                <div class="info-card" style="max-width: 100%;">
+                    <div class="table-container">
+                        <table class="log-table">
+                            <thead>
+                                <tr>
+                                    <th>Dosya Adı</th>
+                                    <th>Yükleme Tarihi</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="files-table-body">
+                                <!-- JS ile doldurulacak -->
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 2rem;">Dosyalar yükleniyor...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="files.js"></script>
+</body>
+</html>

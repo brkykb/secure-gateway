@@ -1,12 +1,15 @@
 package com.example.secure_gateway.controller.file;
 
+import com.example.secure_gateway.model.FileRecord;
+import com.example.secure_gateway.service.core.FileService;
 import com.example.secure_gateway.service.core.image.ImageSecurityService;
 import com.example.secure_gateway.service.core.pdf.PdfSecurityService;
 import com.example.secure_gateway.repository.UserRepository;
 import com.example.secure_gateway.model.User;
 
 import java.security.Principal;
-
+import java.util.List;
+import java.util.Map;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,13 +20,14 @@ public class FileUploadController {
     private final PdfSecurityService pdfSecurityService;
     private final ImageSecurityService imageSecurityService;
     private final UserRepository userRepository;
+    private final FileService fileService;
 
     public FileUploadController(PdfSecurityService pdfSecurityService, ImageSecurityService imageSecurityService,
-            UserRepository userRepository) {
+            UserRepository userRepository, FileService fileService) {
         this.pdfSecurityService = pdfSecurityService;
         this.imageSecurityService = imageSecurityService;
         this.userRepository = userRepository;
-
+        this.fileService = fileService;
     }
 
     @PostMapping("/upload")
@@ -40,5 +44,19 @@ public class FileUploadController {
         }
 
         return "Hata: Desteklenmeyen dosya türü!";
+    }
+
+    @GetMapping("/my-files")
+    public List<FileRecord> getMyFiles(Principal principal) {
+        String username = principal.getName();
+        String userEmail = userRepository.findByUsername(username).map(User::getEmail).orElse("");
+        return fileService.getUserFiles(userEmail);
+    }
+
+    @GetMapping("/stats")
+    public Map<String, Long> getMyStats(Principal principal) {
+        String username = principal.getName();
+        String userEmail = userRepository.findByUsername(username).map(User::getEmail).orElse("");
+        return fileService.getUserStats(userEmail);
     }
 }
