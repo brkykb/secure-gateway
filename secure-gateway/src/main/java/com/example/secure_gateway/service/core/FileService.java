@@ -27,4 +27,34 @@ public class FileService {
         stats.put("malicious", fileRecordRepository.countByUploaderEmailAndStatus(email, "QUARANTINED"));
         return stats;
     }
+
+    public void deleteFile(Long id, String email) {
+        // 1. Dosya kaydını veri tabanından bul
+        FileRecord record = fileRecordRepository.findById(id).orElseThrow(() -> new RuntimeException("Dosya bulunamadı!"));
+
+        // 2. Güvenlik: Dosya gerçekten bu kullanıcıya mı ait?
+        if (!record.getUploaderEmail().equals(email)) {
+            throw new RuntimeException("Bu dosyayı silmeye yetkiniz yok!");
+        }
+
+        // 3. Fiziksel dosyayı diskten sil
+        try {
+            java.nio.file.Files.deleteIfExists(java.nio.file.Paths.get(record.getStoredPath()));
+        } catch (java.io.IOException e) {
+            throw new RuntimeException("Dosya diskten silinirken hata oluştu: " + e.getMessage());
+        }
+
+        // 4. Veri tabanı kaydını sil
+        fileRecordRepository.delete(record);
+    }
+
+    public FileRecord getFileForUser(Long id, String email) {
+        FileRecord record = fileRecordRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Dosya bulunamadı!"));
+
+        if (!record.getUploaderEmail().equals(email)) {
+            throw new RuntimeException("Bu dosyaya erişim yetkiniz yok!");
+        }
+        return record;
+    }
 }

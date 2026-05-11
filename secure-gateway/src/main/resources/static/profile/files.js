@@ -46,9 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     </span>
                 </td>
                 <td>
-                    <button class="btn-action" onclick="alert('Dosya indirme henüz aktif değil.')">
-                        <i class="fa-solid fa-download"></i>
-                    </button>
+                    <div class="action-buttons">
+                        <button class="btn-action" onclick="downloadFile(${file.id})" title="İndir">
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+                        <button class="btn-action btn-delete" onclick="deleteFile(${file.id})" title="Sil">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
                 </td>
             </tr>
         `).join('');
@@ -69,3 +74,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+
+// Global functions for buttons
+window.downloadFile = function(id) {
+    // Basic Auth ile çalıştığımız için doğrudan URL'ye yönlendirme yeterli
+    window.location.href = `/api/files/download/${id}`;
+};
+
+window.deleteFile = async function(id) {
+    if (!confirm('Bu dosyayı silmek istediğinize emin misiniz?')) return;
+
+    const authHeader = localStorage.getItem('authHeader');
+    try {
+        const response = await fetch(`/api/files/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': authHeader
+            }
+        });
+
+        if (response.ok) {
+            alert('Dosya başarıyla silindi.');
+            location.reload();
+        } else {
+            const error = await response.text();
+            alert('Hata: ' + error);
+        }
+    } catch (error) {
+        console.error('Silme hatası:', error);
+        alert('Dosya silinirken bir hata oluştu.');
+    }
+};

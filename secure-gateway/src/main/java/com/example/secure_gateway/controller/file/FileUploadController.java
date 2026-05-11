@@ -10,6 +10,8 @@ import com.example.secure_gateway.model.User;
 import java.security.Principal;
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -59,4 +61,33 @@ public class FileUploadController {
         String userEmail = userRepository.findByUsername(username).map(User::getEmail).orElse("");
         return fileService.getUserStats(userEmail);
     }
+
+        // 1. DOSYA İNDİRME ENDPOINT'I
+    @GetMapping("/download/{id}")
+    public ResponseEntity<org.springframework.core.io.Resource> downloadFile(@PathVariable Long id, java.security.Principal principal) {
+        String username = principal.getName();
+        String userEmail = userRepository.findByUsername(username).map(User::getEmail).orElse("");
+
+        // Servis üzerinden dosyayı bul ve yetki kontrolü yap
+        com.example.secure_gateway.model.FileRecord record = fileService.getFileForUser(id, userEmail);
+        
+        java.nio.file.Path path = java.nio.file.Paths.get(record.getStoredPath());
+        org.springframework.core.io.Resource resource = new org.springframework.core.io.FileSystemResource(path);
+
+        return org.springframework.http.ResponseEntity.ok()
+                .contentType(org.springframework.http.MediaType.parseMediaType("application/octet-stream"))
+                .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + record.getOriginalName() + "\"")
+                .body(resource);
+    }
+
+    // 2. DOSYA SİLME ENDPOINT'I
+    @DeleteMapping("/{id}")
+    public org.springframework.http.ResponseEntity<String> deleteFile(@PathVariable Long id, java.security.Principal principal) {
+        String username = principal.getName();
+        String userEmail = userRepository.findByUsername(username).map(User::getEmail).orElse("");
+
+        fileService.deleteFile(id, userEmail);
+        return org.springframework.http.ResponseEntity.ok("Dosya başarıyla silindi.");
+    }
+
 }
