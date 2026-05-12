@@ -30,7 +30,8 @@ public class FileService {
 
     public void deleteFile(Long id, String email) {
         // 1. Dosya kaydını veri tabanından bul
-        FileRecord record = fileRecordRepository.findById(id).orElseThrow(() -> new RuntimeException("Dosya bulunamadı!"));
+        FileRecord record = fileRecordRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Dosya bulunamadı!"));
 
         // 2. Güvenlik: Dosya gerçekten bu kullanıcıya mı ait?
         if (!record.getUploaderEmail().equals(email)) {
@@ -55,6 +56,12 @@ public class FileService {
         if (!record.getUploaderEmail().equals(email)) {
             throw new RuntimeException("Bu dosyaya erişim yetkiniz yok!");
         }
+
+        if ("QUARANTINED".equals(record.getStatus())) {
+            throw new RuntimeException(
+                    "TEHLİKE: Bu dosya zaralı içerik nedeniyle karantinaya alınmıştır ve indirilemez!");
+        }
+
         return record;
     }
 }

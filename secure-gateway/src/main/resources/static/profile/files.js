@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const authHeader = localStorage.getItem('authHeader');
-    
+
     fetchFiles();
 
     async function fetchFiles() {
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     'Authorization': authHeader
                 }
             });
-            
+
             if (response.ok) {
                 const files = await response.json();
                 renderFiles(files);
@@ -44,17 +44,25 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="status-badge ${file.status.toLowerCase()}">
                         ${getStatusText(file.status)}
                     </span>
-                </td>
                 <td>
                     <div class="action-buttons">
-                        <button class="btn-action" onclick="downloadFile(${file.id})" title="İndir">
-                            <i class="fa-solid fa-download"></i>
-                        </button>
+                        <!-- Eğer dosya durumu CLEAN ise butonu göster, değilse boş bırak -->
+                        ${file.status === 'CLEAN' ? `
+                            <button class="btn-action" onclick="downloadFile(${file.id})" title="İndir">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        ` : `
+                            <span title="Zararlı dosya indirilemez" style="color: var(--danger); cursor: not-allowed; padding: 5px;">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </div>
+                        `}       
+                        
                         <button class="btn-action btn-delete" onclick="deleteFile(${file.id})" title="Sil">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
                 </td>
+
             </tr>
         `).join('');
     }
@@ -66,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getStatusText(status) {
-        switch(status) {
+        switch (status) {
             case 'CLEAN': return 'Güvenli';
             case 'QUARANTINED': return 'Karantinada';
             case 'PROCESSING': return 'İşleniyor';
@@ -76,12 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Global functions for buttons
-window.downloadFile = function(id) {
+window.downloadFile = function (id) {
     // Basic Auth ile çalıştığımız için doğrudan URL'ye yönlendirme yeterli
     window.location.href = `/api/files/download/${id}`;
 };
 
-window.deleteFile = async function(id) {
+window.deleteFile = async function (id) {
     if (!confirm('Bu dosyayı silmek istediğinize emin misiniz?')) return;
 
     const authHeader = localStorage.getItem('authHeader');
