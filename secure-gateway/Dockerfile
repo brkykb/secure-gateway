@@ -1,9 +1,9 @@
-FROM eclipse-temurin:17-jdk
+FROM amazoncorretto:17-alpine
 
-RUN apt-get update && apt-get install -y yara
+# Alpine üzerinde YARA'yı yüklüyoruz
+RUN apk add --no-cache yara
 
 COPY src/main/resources/yara /yara-rules
 
 COPY target/*.jar app.jar
 ENTRYPOINT ["java", "-jar", "/app.jar"]
-

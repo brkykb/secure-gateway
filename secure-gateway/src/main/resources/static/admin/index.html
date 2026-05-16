@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../style.css"> <!-- Üst klasördeki genel stil -->
     <link rel="stylesheet" href="admin.css">      <!-- Bu klasördeki özel stil -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -44,6 +45,49 @@
                     </div>
                 </div>
             </header>
+
+            <!-- Dashboard Overview Section -->
+            <section class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(212, 175, 55, 0.1); color: var(--accent-gold);"><i class="fa-solid fa-microscope"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-total">0</h4>
+                        <p>Toplam Tarama</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);"><i class="fa-solid fa-virus-slash"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-blocked">0</h4>
+                        <p>Engellenen Tehdit</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-health">0%</h4>
+                        <p>Sistem Sağlığı</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-active">Aktif</h4>
+                        <p>YARA & Tika Motoru</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Güvenlik Durumu</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3><i class="fa-solid fa-chart-bar"></i> Dosya Türü Analizi</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </section>
 
             <section class="admin-section">
                 <div class="admin-table-container">

@@ -21,13 +21,13 @@ public class DataInitializer {
                 User admin = new User();
                 admin.setUsername("admin");
                 admin.setPassword(passwordEncoder.encode("admin123"));
-                admin.setEmail("berkaykarabulut@turksat.com.tr");
+                admin.setEmail("admin@example.com");
                 admin.setRoles(Set.of(Role.ADMIN, Role.USER));
 
                 User user = new User();
                 user.setUsername("user");
                 user.setPassword(passwordEncoder.encode("user123"));
-                user.setEmail("berkaykarabulut2003@gmail.com");
+                user.setEmail("user@example.com");
                 user.setRoles(Set.of(Role.USER));
 
                 userRepository.save(admin);

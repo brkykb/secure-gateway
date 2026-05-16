@@ -1,0 +1,28 @@
+# Secure Gateway - Example Application Properties
+spring.application.name=secure-gateway
+
+# PostgreSQL Database Configuration
+# Replace with your actual database URL, username, and password
+spring.datasource.url=jdbc:postgresql://localhost:5432/secure_gateway_db
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# Webhook Configuration (e.g., n8n)
+n8n.webhook.url=YOUR_WEBHOOK_URL_HERE
+
+# File Upload Limits
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
+
+# YARA Configuration
+yara.executable=yara
+yara.rules.pdf=src/main/resources/yara/pdf-analysis.yar
+yara.rules.image=src/main/resources/yara/image-analysis.yar
+
+# Storage Paths
+app.storage.uploads=./storage/uploads
+app.storage.quarantine=./storage/quarantine

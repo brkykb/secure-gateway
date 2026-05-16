@@ -1,5 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('user'));
     const authHeader = localStorage.getItem('authHeader');
+    const adminLink = document.getElementById('admin-link');
+
+    // Admin yetkisi kontrolü
+    if (user && user.roles) {
+        const isAdmin = user.roles.includes('ROLE_ADMIN');
+        if (!isAdmin && adminLink) {
+            adminLink.style.display = 'none';
+        }
+    }
 
     fetchFiles();
 

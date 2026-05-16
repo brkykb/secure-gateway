@@ -36,7 +36,8 @@ public class PdfSecurityService {
     private String quarantineDir;
 
     public PdfSecurityService(YaraScannerService yaraScannerService, FileValidationService validationService,
-            PdfSanitizerService pdfSanitizerService, NotificationService notificationService, FileRecordRepository fileRecordRepository) {
+            PdfSanitizerService pdfSanitizerService, NotificationService notificationService,
+            FileRecordRepository fileRecordRepository) {
         this.yaraScannerService = yaraScannerService;
         this.validationService = validationService;
         this.sanitizerService = pdfSanitizerService;
@@ -59,7 +60,7 @@ public class PdfSecurityService {
         if (!validationResult.equals("Ok")) {
             return validationResult;
         }
-        
+
         Path tempFile = null;
         try {
             tempFile = Files.createTempFile("upload_", "_" + file.getOriginalFilename());
@@ -70,7 +71,7 @@ public class PdfSecurityService {
             FileRecord record = new FileRecord();
             record.setOriginalName(file.getOriginalFilename());
             record.setUploaderEmail(getEmail);
-            
+
             // Aynı isimde iki dosya atılırsa çakışmasın diye başına rastgele UUID ekliyoruz
             String uniqueFilename = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
 
@@ -78,19 +79,20 @@ public class PdfSecurityService {
                 // Virüslü dosya - Karantinaya taşı
                 Path quarantinePath = Paths.get(quarantineDir, uniqueFilename);
                 Files.move(tempFile, quarantinePath, StandardCopyOption.REPLACE_EXISTING);
-                
+
                 record.setStoredPath(quarantinePath.toString());
                 record.setStatus("QUARANTINED");
                 fileRecordRepository.save(record);
-                
-                notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: Virüs Bulundu", getEmail);
+
+                notificationService.sendNotifications(file.getOriginalFilename(), "Analiz Tamamlandı: Virüs Bulundu",
+                        getEmail);
                 return "TEHLIKE! Dosyada şu zararlı paternler bulundu: " + String.join(", ", matches);
             }
 
             // Temiz dosya - Uploads klasörüne taşı
             Path uploadPath = Paths.get(uploadsDir, uniqueFilename);
             Files.move(tempFile, uploadPath, StandardCopyOption.REPLACE_EXISTING);
-            
+
             record.setStoredPath(uploadPath.toString());
             record.setStatus("CLEAN");
             fileRecordRepository.save(record);
@@ -104,7 +106,8 @@ public class PdfSecurityService {
             if (tempFile != null) {
                 try {
                     Files.deleteIfExists(tempFile);
-                } catch (IOException ignored) {}
+                } catch (IOException ignored) {
+                }
             }
         }
     }
