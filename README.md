@@ -10,21 +10,28 @@
 
 ## ✨ Key Features
 
+### 🔐 Secure Authentication & Onboarding
+User authentication is managed securely with role-based access control. Users can sign up and sign in using our modern, elegant glassmorphism auth screens.
+<p align="center">
+  <img src="src/secure-gateway-login.png" width="49%" alt="Login Screen" />
+  <img src="src/secure-gateway-register.png" width="49%" alt="Register Screen" />
+</p>
+
 ### 📤 Document Upload & Analysis
 Experience seamless and secure file uploads. Every file is scanned in real-time against custom YARA rules to detect potential threats before they ever reach your storage.
-![Document Upload](docs/screenshots/upload_screen.png)
+![Document Upload](src/secure-gateway-home.png)
 
 ### 📊 Security Logs & Monitoring
 A comprehensive admin dashboard that tracks every security event. Monitor threat trends, analyze suspicious activities, and maintain a complete audit trail of all system interactions.
-![Security Logs](docs/screenshots/security_logs.png)
+![Security Logs](src/secure-gateway-admin-dashboard.png)
 
 ### 📂 Intelligent File Management
 Manage your scanned and sanitized files with ease. Our system categorizes files into "Safe" and "Quarantine" zones, providing a clear overview of your data's security status.
-![My Files](docs/screenshots/my_files.png)
+![My Files](src/secure-gateway-files.png)
 
 ### 👤 Profile & Security Settings
 Customize your experience and enhance your account security. Manage personal information, enable two-factor authentication (2FA), and track your active sessions.
-![Profile Settings](docs/screenshots/profile_settings.png)
+![Profile Settings](src/secure-gateway-profile.png)
 
 ---
 
